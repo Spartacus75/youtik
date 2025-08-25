@@ -28,7 +28,7 @@ os.makedirs(TEMP_DIR, exist_ok=True)
 
 downloads: Dict[str, dict] = {}
 active_downloads = 0
-MAX_CONCURRENT_DOWNLOADS = 5
+MAX_CONCURRENT_DOWNLOADS = 10
 
 class VideoRequest(BaseModel):
     url: str

@@ -8,7 +8,7 @@ Application moderne pour télécharger des vidéos depuis YouTube, TikTok et Ins
 - 🌐 Interface multilingue (FR/EN/JP/AR)
 - 👁️ Prévisualisation avant téléchargement
 - 📊 Barre de progression en temps réel
-- 🚀 Jusqu'à 5 téléchargements simultanés
+- 🚀 Jusqu'à 10 téléchargements simultanés
 - 🎨 Interface moderne et intuitive
 - 🐳 Containerisé avec Docker
 
@@ -95,17 +95,32 @@ docker-compose up --build -d
 
 ## Utilisation 📱
 
+### Téléchargement simple
 1. **Coller l'URL** de la vidéo dans le champ
 2. **Obtenir les infos** pour voir la vignette et les détails
 3. **Télécharger** pour lancer le téléchargement
+
+### Téléchargement multiple avec preview progressive
+1. **Coller plusieurs URLs** séparées par des **points-virgules** (`;`)
+   - Exemple : `https://youtube.com/watch?v=abc123;https://tiktok.com/@user/video/456;https://instagram.com/reel/789`
+2. **Cliquer sur "Obtenir les infos"** pour lancer la preview progressive
+   - ⏳ Chargement une par une avec barre de progression
+   - ❌ Possibilité d'annuler à tout moment
+   - 🖼️ Aperçu avec vignettes, titres et durées
+3. **Télécharger au choix** :
+   - "Télécharger tout" : Toutes les vidéos valides
+   - Bouton individuel par vidéo
+   - Les erreurs sont affichées clairement
+
+### Suivi
 4. Suivre la progression dans la file d'attente
-5. Le fichier est automatiquement téléchargé une fois terminé
+5. Les fichiers sont automatiquement téléchargés une fois terminés
 
 ## Configuration ⚙️
 
 Les vidéos sont stockées dans le dossier `downloads/` du projet.
 
-Pour modifier le nombre max de téléchargements simultanés, éditer `MAX_CONCURRENT_DOWNLOADS` dans `backend/main.py`.
+Pour modifier le nombre max de téléchargements simultanés (actuellement 10), éditer `MAX_CONCURRENT_DOWNLOADS` dans `backend/main.py` et mettre à jour les vérifications dans le frontend.
 
 ## Dépannage 🔧
 
